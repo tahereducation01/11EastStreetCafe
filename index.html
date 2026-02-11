@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11 East Street Cafe | The London Experience</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* BRAND COLORS */
+            --london-red: #d62828;  /* deeply saturated red */
+            --dark-red: #a11d1d;
+            --cream: #fdfbf7;
+            --charcoal: #2b2d42;
+            --gold: #f77f00;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden; 
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, .navbar-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+        
+        h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            background-color: rgba(214, 40, 40, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #fff !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width .3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            height: 100vh;
+            /* Added fallback background color */
+            background: linear-gradient(rgba(214, 40, 40, 0.7), rgba(43, 45, 66, 0.6)), url('shop1.png'); 
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom: 10px solid var(--london-red);
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            line-height: 0.9;
+            text-shadow: 4px 4px 0px var(--london-red);
+        }
+
+        /* 3D BUS TOUR (GSAP) - DESKTOP DEFAULT */
+        .tour-wrapper {
+            width: 300%; /* 3 Slides wide */
+            height: 100vh;
+            display: flex;
+            flex-wrap: nowrap;
+        }
+
+        .tour-slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: var(--cream);
+            border-right: 20px solid var(--london-red);
+            overflow: hidden;
+        }
+
+        .bus-window-frame {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 20px solid var(--london-red);
+            border-radius: 40px;
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .slide-img-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+        
+        .slide-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            max-width: 500px;
+            border-left: 8px solid var(--london-red);
+            /* Initial state for GSAP to animate from */
+            transform: translateY(50px);
+            opacity: 0; 
+        }
+
+        /* MENU CARD SECTION */
+        .menu-section {
+            padding: 6rem 0;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .menu-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adjusted min-width for mobile */
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-page {
+            background: white;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+        .menu-page:hover {
+            transform: scale(1.02);
+            z-index: 5;
+            box-shadow: 0 20px 40px rgba(214, 40, 40, 0.2);
+        }
+
+        .menu-page img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ORDER STRIP */
+        .order-strip {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .platform-btn {
+            display: inline-block;
+            background: white;
+            color: #333;
+            padding: 10px 25px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 2px solid white;
+        }
+
+        .platform-btn.zomato { color: #cb202d; }
+        .platform-btn.swiggy { color: #fc8019; }
+        .platform-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+
+        /* CONTACT & MAP */
+        .contact-section {
+            position: relative;
+            background: #222;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 550px;
+            filter: grayscale(100%) contrast(1.2);
+            display: block;
+        }
+
+        .contact-overlay {
+            background: var(--london-red);
+            color: white;
+            padding: 3rem;
+            max-width: 400px;
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+            box-shadow: -10px 10px 30px rgba(0,0,0,0.3);
+            z-index: 5;
+        }
+
+        /* ------------------------------------------- */
+        /* MOBILE RESPONSIVE TWEAKS                   */
+        /* ------------------------------------------- */
+        @media (max-width: 991px) {
+            
+            /* Navbar */
+            .navbar-toggler { border-color: white; }
+            .navbar-collapse {
+                background: var(--london-red);
+                padding: 1rem;
+                border-radius: 0 0 10px 10px;
+            }
+
+            /* Hero */
+            .hero-section {
+                background-attachment: scroll; /* Fix for mobile parallax jitters */
+            }
+            .hero-title { 
+                font-size: 3.5rem; 
+            }
+
+            /* The Tour (Vertical Stack on Mobile) */
+            .tour-wrapper {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+            }
+
+            .tour-slide {
+                width: 100%;
+                height: auto;
+                min-height: 600px; /* Ensure space for image */
+                flex-direction: column;
+                border-right: none;
+                border-bottom: 15px solid var(--london-red);
+                padding-bottom: 0;
+            }
+
+            .slide-img-container {
+                position: relative;
+                height: 350px; /* Top half is image */
+                width: 100%;
+            }
+
+            .bus-window-frame {
+                display: none; /* Hide frame on mobile to save space */
+            }
+
+            .slide-content {
+                width: 100%;
+                max-width: 100%;
+                position: relative;
+                transform: none !important; /* Override GSAP init styles */
+                opacity: 1 !important;
+                border-left: none;
+                padding: 2rem 1.5rem;
+                text-align: center;
+                box-shadow: none;
+                background: var(--cream);
+            }
+
+            /* Contact Section Mobile */
+            .contact-section {
+                display: flex;
+                flex-direction: column-reverse; /* Put map on top or bottom as preferred */
+            }
+            
+            .map-container iframe {
+                height: 350px;
+            }
+
+            .contact-overlay {
+                position: relative;
+                top: 0; right: 0; left: 0;
+                transform: none;
+                max-width: 100%;
+                margin: 0;
+                box-shadow: none;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+
+    <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-bus"></i> 11 East Street
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tour">The Tour</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Location</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="tel:09960617811" class="btn btn-light rounded-pill fw-bold text-danger">Call Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h4 class="text-uppercase text-warning ls-3">Welcome to Camp, Pune</h4>
+            <h1 class="hero-title mb-4">LONDON<br>CALLING</h1>
+            <p class="lead mb-5 fw-light">A Double Decker Dining Experience</p>
+            <a href="#menu" class="btn btn-outline-light btn-lg rounded-0 px-5 py-3">View Menu</a>
+        </div>
+    </section>
+
+    <div id="tour" class="gsap-container" style="overflow: hidden;">
+        <div class="tour-wrapper">
+            
+            <div class="tour-slide">
+                <div class="bus-window-frame"></div>
+                <div class="slide-img-container">
+                    <img src="shop3.png" alt="Bus Exterior">
+                </div>
+                <div class="slide-content">
+                    <h2 class="text-danger">The Iconic Bus</h2>
+                    <p>It's not just a facade. It's a landmark. Walk into our authentic red double-decker and leave Pune behind.</p>
+                </div>
+            </div>
+
+            <div class="tour-slide">
+                <div class="bus-window-frame"></div>
+                <div class="slide-img-container">
+                    <img src="shop1.png" alt="Interior">
+                </div>
+                <div class="slide-content">
+                    <h2 class="text-danger">Colonial Charm</h2>
+                    <p>Old-school booths, warm lighting, and that classic diner feel. The perfect spot for your next story.</p>
+                </div>
+            </div>
+
+            <div class="tour-slide">
+                <div class="bus-window-frame"></div>
+                <div class="slide-img-container">
+                    <img src="shop2.png" alt="Food">
+                </div>
+                <div class="slide-content">
+                    <h2 class="text-danger">Global Tastes</h2>
+                    <p>From Fish & Chips to Pune's favorite cocktails. We serve love in every form.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <i class="fas fa-utensils text-danger fa-2x mb-3"></i>
+                <h2 class="display-4 fw-bold">THE MENU</h2>
+                <p class="text-muted">Swipe to see what's cooking. Click images to zoom.</p>
+            </div>
+
+            <div class="menu-card-grid">
+                
+                <div class="menu-page">
+                    <img src="menu3.png" alt="Menu Page 1">
+                </div>
+
+                <div class="menu-page">
+                    <img src="menu2.png" alt="Menu Page 2">
+                </div>
+
+                <div class="menu-page">
+                    <img src="menu1.png" alt="Menu Page 3">
+                </div>
+
+                 <div class="menu-page">
+                    <img src="menu4.png" alt="Menu Page 4">
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-outline-danger rounded-pill px-4">Download PDF Menu <i class="fas fa-download ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-strip">
+        <div class="container">
+            <h3 class="mb-4">Craving 11 East Street at Home?</h3>
+            <div class="d-flex flex-wrap justify-content-center">
+                <a href="https://www.zomato.com/pune/11-east-street-cafe-east-street/order" target="_blank" class="platform-btn zomato">
+                    <i class="fas fa-motorcycle"></i> Zomato
+                </a>
+                <a href="https://www.swiggy.com/menu/9402?source=sharing" target="_blank" class="platform-btn swiggy">
+                    <i class="fas fa-hamburger"></i> Swiggy
+                </a>
+                <a href="https://magicpin.in/Pune/East-Street/Restaurant/11-East-Street-Cafe/store/85271/" target="_blank" class="platform-btn" style="color: #6c5ce7;">
+                    <i class="fas fa-magic"></i> MagicPin
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.360061699903!2d73.87762067519148!3d18.512624182579458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c11122467bb1%3A0xf7da602ed178337a!2s11%20East%20Street%20Cafe%20-%20Restaurant%20%26%20Bar!5e0!3m2!1sen!2sin!4v1770795763676!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        
+        <div class="contact-overlay">
+            <h3 class="mb-4">Visit Us</h3>
+            <p><i class="fas fa-map-pin me-2"></i> Virvani Plaza, 11, East St, Camp, Pune, Maharashtra 411001</p>
+            <p><i class="fas fa-phone me-2"></i> 099606 17811</p>
+            <p><i class="fas fa-clock me-2"></i> 11:30 AM - 11:45 PM</p>
+            <hr style="border-color: white;">
+            <div class="mt-3">
+                <a href="https://www.instagram.com/11eaststreetcafe" class="text-white me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/11esc/" class="text-white me-3 fs-4"><i class="fab fa-facebook"></i></a>
+                <a href="https://maps.app.goo.gl/hKnLwyX7ZQxycVQ26?g_st=ic" class="btn btn-sm btn-light text-danger fw-bold ms-2">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0 small opacity-50">© 2026 11 East Street Cafe. Built with <i class="fas fa-heart text-danger"></i>.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // matchMedia lets us define animations ONLY for specific screen sizes
+        let mm = gsap.matchMedia();
+
+        mm.add("(min-width: 992px)", () => {
+            // --- DESKTOP ANIMATION (Horizontal Scroll) ---
+            
+            let sections = gsap.utils.toArray(".tour-slide");
+
+            // Pin the wrapper and move slides to the left
+            gsap.to(sections, {
+                xPercent: -100 * (sections.length - 1),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".tour-wrapper",
+                    pin: true,
+                    scrub: 1,
+                    snap: 1 / (sections.length - 1),
+                    end: () => "+=" + document.querySelector(".tour-wrapper").offsetWidth
+                }
+            });
+
+            // Animate text content entering (Fade Up)
+            sections.forEach((slide) => {
+                gsap.to(slide.querySelector(".slide-content"), {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: slide,
+                        containerAnimation: gsap.getById("tourTween"), // Just a reference
+                        start: "left center",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+        });
+
+        // We don't need JS for Mobile because we handled it with CSS media queries
+        // The CSS forces the layout to vertical and resets opacity to 1.
+    </script>
+</body>
+</html>
